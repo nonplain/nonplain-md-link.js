@@ -2,6 +2,12 @@ import { regex } from './utils/regex';
 
 import { LinkStyle } from './types';
 
+interface LinkJSON {
+  initialStyle: LinkStyle;
+  path: string;
+  innerText: string;
+}
+
 export default class Link {
   initialStyle: LinkStyle;
 
@@ -51,7 +57,7 @@ export default class Link {
 
   composeHTML(attributesStr?: string): string {
     const attributes = attributesStr ? ` ${attributesStr}` : '';
-    return `<a href="${this.path}"${attributes}>${this.innerText}</a>`;
+    return `<a href="${encodeURI(this.path)}"${attributes}>${this.innerText}</a>`;
   }
 
   composeMarkdown(): string {
@@ -60,5 +66,13 @@ export default class Link {
 
   composeWiki(): string {
     return `[[${this.path}]]`;
+  }
+
+  toJSON(): LinkJSON {
+    return {
+      initialStyle: this.initialStyle,
+      path: this.path,
+      innerText: this.innerText,
+    };
   }
 }
